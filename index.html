@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio - Marcelo</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(0,0,0,0.3);
+    position: fixed;
+    width: 100%;
+}
+
+nav h1 {
+    color: #00e0ff;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.hero h2 span {
+    color: #00e0ff;
+}
+
+.btn {
+    padding: 12px 25px;
+    background: #00e0ff;
+    color: black;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+/* WHATSAPP */
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+/* SEÇÕES */
+section {
+    padding: 100px 60px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* JOGO */
+.jogo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tabuleiro {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    gap: 5px;
+}
+
+.celula {
+    width: 100px;
+    height: 100px;
+    background: rgba(255,255,255,0.1);
+    font-size: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h1>Marcelo.dev</h1>
+    <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#jogo">Jogo</a></li>
+    </ul>
+</nav>
+
+<div class="hero">
+    <h2>Olá, eu sou <span>Marcelo</span></h2>
+    <p>Desenvolvedor Front-End em formação 🚀</p>
+</div>
+
+<section id="sobre">
+    <h2 class="section-title">Sobre Mim</h2>
+    <p style="text-align:center; max-width:600px; margin:auto;">
+        Estudante de programação criando projetos práticos como jogo da velha,
+        formulários e sites modernos.
+    </p>
+</section>
+
+<section id="jogo">
+    <h2 class="section-title">Jogo da Velha</h2>
+    <div class="jogo">
+        <div class="tabuleiro" id="tabuleiro"></div>
+        <p id="status"></p>
+        <button class="btn" onclick="reiniciar()">Reiniciar</button>
+    </div>
+</section>
+
+<footer>
+    © 2026 - Marcelo.dev
+</footer>
+
+<!-- BOTÃO WHATSAPP -->
+<a class="whatsapp" 
+   href="https://wa.me/5511999999999" 
+   target="_blank">
+   💬
+</a>
+
+<script>
+const tabuleiro = document.getElementById("tabuleiro");
+const statusTexto = document.getElementById("status");
+let jogador = "X";
+let jogoAtivo = true;
+let celulas = ["", "", "", "", "", "", "", "", ""];
+
+function criarTabuleiro() {
+    tabuleiro.innerHTML = "";
+    celulas.forEach((valor, index) => {
+        const celula = document.createElement("div");
+        celula.classList.add("celula");
+        celula.innerText = valor;
+        celula.addEventListener("click", () => jogar(index));
+        tabuleiro.appendChild(celula);
+    });
+}
+
+function jogar(index) {
+    if (celulas[index] !== "" || !jogoAtivo) return;
+
+    celulas[index] = jogador;
+    verificarVencedor();
+    jogador = jogador === "X" ? "O" : "X";
+    criarTabuleiro();
+}
+
+function verificarVencedor() {
+    const combinacoes = [
+        [0,1,2],[3,4,5],[6,7,8],
+        [0,3,6],[1,4,7],[2,5,8],
+        [0,4,8],[2,4,6]
+    ];
+
+    combinacoes.forEach(comb => {
+        const [a,b,c] = comb;
+        if (celulas[a] && celulas[a] === celulas[b] && celulas[a] === celulas[c]) {
+            statusTexto.innerText = "Jogador " + celulas[a] + " venceu!";
+            jogoAtivo = false;
+        }
+    });
+}
+
+function reiniciar() {
+    celulas = ["", "", "", "", "", "", "", "", ""];
+    jogador = "X";
+    jogoAtivo = true;
+    statusTexto.innerText = "";
+    criarTabuleiro();
+}
+
+criarTabuleiro();
+</script>
+
+</body>
+</html>
